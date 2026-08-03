@@ -38,6 +38,7 @@ extension ALTEntitlement {
     public static let interAppAudio: ALTEntitlement = "inter-app-audio"
     public static let increasedDebuggingMemoryLimit: ALTEntitlement = "com.apple.developer.kernel.increased-debugging-memory-limit"
     public static let extendedVirtualAddressing: ALTEntitlement = "com.apple.developer.kernel.extended-virtual-addressing"
+    public static let healthKit: ALTEntitlement = "com.apple.developer.healthkit"
 }
 
 public typealias ALTCapability = String
@@ -54,6 +55,7 @@ public let ALTEntitlementTeamIdentifier: ALTEntitlement = "com.apple.developer.t
 public let ALTEntitlementInterAppAudio: ALTEntitlement = "inter-app-audio"
 public let ALTEntitlementIncreasedDebuggingMemoryLimit: ALTEntitlement = "com.apple.developer.kernel.increased-debugging-memory-limit"
 public let ALTEntitlementExtendedVirtualAddressing: ALTEntitlement = "com.apple.developer.kernel.extended-virtual-addressing"
+public let ALTEntitlementHealthKit: ALTEntitlement = "com.apple.developer.healthkit"
 
 // MARK: Capabilities
 
@@ -66,6 +68,7 @@ public let ALTCapabilityExtendedVirtualAddressing: ALTCapability = "EXTENDED_VIR
 public let ALTFeatureGameCenter: ALTFeature = "gameCenter"
 public let ALTFeatureAppGroups: ALTFeature = "APG3427HIY"
 public let ALTFeatureInterAppAudio: ALTFeature = "IAD53UNK2F"
+public let ALTFeatureHealthKit: ALTFeature = "HK421J6T7P"
 
 // MARK: Feature ↔ Entitlement Mapping
 
@@ -75,6 +78,8 @@ public func ALTEntitlementForFeature(_ feature: ALTFeature) -> ALTEntitlement? {
         return ALTEntitlementAppGroups
     } else if feature == ALTFeatureInterAppAudio {
         return ALTEntitlementInterAppAudio
+    } else if feature == ALTFeatureHealthKit {
+        return ALTEntitlementHealthKit
     }
     return nil
 }
@@ -85,6 +90,8 @@ public func ALTFeatureForEntitlement(_ entitlement: ALTEntitlement) -> ALTFeatur
         return ALTFeatureAppGroups
     } else if entitlement == ALTEntitlementInterAppAudio {
         return ALTFeatureInterAppAudio
+    } else if entitlement == ALTEntitlementHealthKit {
+        return ALTFeatureHealthKit
     }
     return nil
 }
@@ -101,7 +108,8 @@ public func ALTFreeDeveloperCanUseEntitlement(_ entitlement: ALTEntitlement) -> 
          ALTEntitlementIncreasedMemoryLimit,
          ALTEntitlementTeamIdentifier,
          ALTEntitlementKeychainAccessGroups,
-         ALTEntitlementApplicationIdentifier:
+         ALTEntitlementApplicationIdentifier,
+         ALTEntitlementHealthKit:
          return true
 
     default:
@@ -113,6 +121,7 @@ extension ALTFeature {
     public static let appGroups: ALTFeature = "APG3427HIY"
     public static let gameCenter: ALTFeature = "gameCenter"
     public static let interAppAudio: ALTFeature = "IAD53UNK2F"
+    public static let healthKit: ALTFeature = "HK421J6T7P"
     
     public init?(entitlement: ALTEntitlement) {
         guard let feature = ALTFeatureForEntitlement(entitlement) else { return nil }

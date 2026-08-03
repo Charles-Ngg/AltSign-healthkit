@@ -195,8 +195,25 @@ private extension ALTApplication {
             }
         }
 
+        // Unsigned IPAs do not contain the original code-signature entitlements.
+        // HealthKit still declares its intent in Info.plist, so preserve that
+        // signal for App ID feature registration and the later re-sign step.
+        if declaresHealthKitUsage {
+            result[.healthKit] = true
+        }
+
         cachedEntitlements = result
         return result
+    }
+
+    var declaresHealthKitUsage: Bool {
+        let keys = ["NSHealthShareUsageDescription", "NSHealthUpdateUsageDescription"]
+        return keys.contains { key in
+            guard let value = bundle.object(forInfoDictionaryKey: key) as? String else {
+                return false
+            }
+            return !value.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+        }
     }
 
     func loadEntitlementsString() -> String {
